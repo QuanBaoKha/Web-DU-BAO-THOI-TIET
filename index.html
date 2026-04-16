@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Nhập tỉnh/thành..." oninput="goiYDiaDiem()">
+        <ul id="suggestions"></ul>
+    </div>
+
+    <select id="chon-ngay" onchange="doiNgay()"></select>
+
+    <div class="live-status">
+        <span class="blink-dot"></span>
+        <span id="thoi-gian-cap-nhat">Đang kết nối...</span>
+    </div>
+
+    <div class="current-weather">
+        <div id="hien-tai-temp" class="temp-big">--°</div>
+        <div id="hien-tai-desc" class="weather-desc">...</div> 
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-item"><span>💧 Độ ẩm</span><b id="do-am">--%</b></div>
+        <div class="detail-item"><span>💨 Gió</span><b id="gio">-- km/h</b></div>
+        <div class="detail-item"><span>☔ Mưa</span><b id="mua">--%</b></div>
+        <div class="detail-item"><span>🌇 Lặn</span><b id="lan">--:--</b></div>
+    </div>
+
+    <canvas id="bieuDoNhietDo" class="chart-container"></canvas>
+    <ul id="list-7-ngay" class="daily-list"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
